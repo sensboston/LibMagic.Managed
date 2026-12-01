@@ -7,7 +7,7 @@ from zipfile import ZipFile
 feed = Path(sys.argv[1])
 core = 'LibMagic.Managed'
 database = core + '.Database'
-version = '0.0.0-smoke'
+version = sys.argv[2] if len(sys.argv) > 2 else '0.0.0-smoke'
 tfms = {'net8.0', 'net10.0'}
 packages = {p.name for p in feed.glob('*.nupkg')}
 if packages != {f'{id}.{version}.nupkg' for id in (core, database)}:
@@ -17,7 +17,7 @@ for id in (database, core):
         expected = {f'lib/{tfm}/{id}.{ext}' for tfm in tfms for ext in ('dll', 'xml')}
         if id == database:
             expected.update(f'runtimes/browser-wasm/lib/{tfm}/{id}.dll' for tfm in tfms)
-        expected.update(('README.md', 'THIRD-PARTY-NOTICES.md'))
+        expected.update(('README.md', 'THIRD-PARTY-NOTICES.md', 'icon.png'))
         files = {f for f in z.namelist() if f not in (id + '.nuspec', '[Content_Types].xml', '_rels/.rels')
                  and not f.startswith('package/services/metadata/core-properties/')}
         if files != expected:
@@ -25,6 +25,8 @@ for id in (database, core):
         if b'Ian F. Darwin' not in z.read('THIRD-PARTY-NOTICES.md'):
             raise ValueError(f'{id}: missing upstream notice')
         xml = ET.fromstring(z.read(id + '.nuspec'))
+        if xml.findtext('.//{*}icon') != 'icon.png' or len(z.read('icon.png')) < 1000:
+            raise ValueError(f'{id}: missing package icon')
         groups = {g.attrib['targetFramework']: [(d.attrib['id'], d.attrib['version']) for d in g]
                   for g in xml.findall('.//{*}dependencies/{*}group')}
         deps = [(database, version)] if id == core else []

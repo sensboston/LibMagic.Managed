@@ -20,6 +20,8 @@
     <Copyright>Copyright (c) 2026 SeNS</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageIconSource Condition="'$(PackageIconSource)' == ''">$(MSBuildThisFileDirectory)assets/icon.png</PackageIconSource>
     <PackageTags>libmagic;file;magic;mime;mime-type;file-type;content-type;detection;upload;validation;managed;aot</PackageTags>
     <RepositoryUrl>https://github.com/sensboston/LibMagic.Managed</RepositoryUrl>
     <PackageProjectUrl>https://github.com/sensboston/LibMagic.Managed</PackageProjectUrl>
@@ -28,5 +30,6 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(LibMagicIsLibrary)' == 'true'">
     <None Include="$(MSBuildThisFileDirectory)README.md;$(MSBuildThisFileDirectory)THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" />
+    <None Include="$(PackageIconSource)" Pack="true" PackagePath="icon.png" Visible="false" />
   </ItemGroup>
 </Project>

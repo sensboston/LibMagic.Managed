@@ -2,6 +2,7 @@
   <PropertyGroup>
     <Description>Embedded compiled upstream magic database for LibMagic.Managed.</Description>
     <IsPackable>true</IsPackable>
+    <PackageIconSource>$(MSBuildThisFileDirectory)../../assets/icon-database.png</PackageIconSource>
     <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackBrowserDatabase</TargetsForTfmSpecificContentInPackage>
     <_LmdbOption Condition="'$(LmdbBrowserAsset)' == 'true' or '$(RuntimeIdentifier)' == 'browser-wasm'">--stored</_LmdbOption>
     <_Magdir>$(MSBuildProjectDirectory)/../../third_party/file/magic/Magdir</_Magdir>

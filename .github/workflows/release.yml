@@ -1,0 +1,97 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version (e.g. 0.1.0 or 0.2.0-rc.1). Defaults to VersionPrefix in Directory.Build.props."
+        required: false
+        default: ""
+      dry_run:
+        description: "Build, test, pack and verify without pushing to NuGet.org or creating a GitHub Release"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  id-token: write  # NuGet trusted publishing
+
+jobs:
+  pack-and-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Determine release version
+        id: ver
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            VERSION="${{ inputs.version }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF#refs/tags/v}"
+          else
+            VERSION="$(dotnet msbuild src/LibMagic.Managed/LibMagic.Managed.csproj -getProperty:VersionPrefix -p:TargetFramework=net10.0)"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Release version: ${VERSION}"
+
+      - name: Build and test (net8.0, net10.0)
+        shell: bash
+        run: |
+          dotnet build LibMagic.Managed.slnx -c Release -p:Version=${{ steps.ver.outputs.version }}
+          dotnet test LibMagic.Managed.slnx -c Release --no-build
+
+      - name: Pack and verify both packages
+        shell: bash
+        run: |
+          for id in LibMagic.Managed.Database LibMagic.Managed; do
+            dotnet pack "src/$id/$id.csproj" -c Release -p:Version=${{ steps.ver.outputs.version }} -o artifacts/packages
+          done
+          python3 tools/PackageSmoke/verify.py artifacts/packages ${{ steps.ver.outputs.version }}
+          ls -lh artifacts/packages
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ steps.ver.outputs.version }}
+          path: artifacts/packages/
+
+      - name: NuGet login (trusted publishing)
+        if: github.event_name == 'push' || inputs.dry_run == false
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: sensboston
+
+      - name: Push to NuGet.org
+        if: github.event_name == 'push' || inputs.dry_run == false
+        shell: bash
+        run: |
+          # The database first: the core package depends on it.
+          for id in LibMagic.Managed.Database LibMagic.Managed; do
+            dotnet nuget push "artifacts/packages/$id.${{ steps.ver.outputs.version }}.nupkg" \
+              --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+              --source https://api.nuget.org/v3/index.json --skip-duplicate
+          done
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          gh release create "$TAG" artifacts/packages/*.nupkg \
+            --title "LibMagic.Managed $TAG" \
+            --notes-file CHANGELOG.md

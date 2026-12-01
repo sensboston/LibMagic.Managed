@@ -1,5 +1,6 @@
-# LibMagic.Managed
+# <img src="assets/icon.png" width="48" align="top"> LibMagic.Managed
 
+[![NuGet](https://img.shields.io/nuget/v/LibMagic.Managed)](https://www.nuget.org/packages/LibMagic.Managed)
 [![CI](https://github.com/sensboston/LibMagic.Managed/actions/workflows/build.yml/badge.svg)](https://github.com/sensboston/LibMagic.Managed/actions/workflows/build.yml)
 [![.NET](https://img.shields.io/badge/.NET-8%20%7C%2010-512BD4)](https://dotnet.microsoft.com)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -50,6 +51,10 @@ The upstream database is redistributed unchanged under its BSD license; see
 - **Free for commercial use.** MIT for the port, BSD for the upstream rules.
 
 ## Packages
+
+```
+dotnet add package LibMagic.Managed
+```
 
 | Package | Contents |
 | --- | --- |
