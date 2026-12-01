@@ -1,0 +1,43 @@
+# Private FILE5_48 output-mode witnesses. Parent/child, default/clear,
+# name/use, indirect, text pass, equal strengths, no annotation, raw bytes.
+0 string BOX! box
+>4 string good good child
+!:mime application/x-good
+!:ext good/gd
+!:apple GOODTEST
+>4 default x fallback child
+!:mime application/x-fallback
+!:ext fallback
+0 string CLR! clear box
+>4 string ok seen
+>4 clear x
+>4 default x after clear
+!:mime application/x-after-clear
+!:ext clr
+0 name tagged
+>0 byte 0x7f named payload
+!:mime application/x-named
+!:ext named/nm
+!:apple NAMETEST
+0 string NAM! named box
+>4 use tagged
+0 string IND! indirect box
+>4 indirect x contains:
+0 string PAY! payload
+!:mime application/x-payload
+!:ext pay
+!:apple PAYLTEST
+0 string TIE! first
+!:mime application/x-first
+!:ext first/f
+0 string TIE! second
+!:mime application/x-second
+!:ext second/s
+!:apple TIE2TEST
+0 string/t TEXT text row text
+!:mime text/x-row
+!:ext row/r
+!:apple ROWSTEST
+0 string BARE description without annotation
+0 string CTL! control
+>4 string x bytes=%s

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <RuntimeHostConfigurationOption Include="LibMagic.Managed.UseStandardRegexPrefilter" Value="true" Condition="'$(TestStandardRegex)' == 'true'" />
+    <!-- Exercise the exact build-time writer without shipping or referencing the CLI. -->
+    <Compile Include="../../tools/MagicCompiler/MagicBinaryWriter.cs" Link="Database/MagicBinaryWriter.cs" />
+  </ItemGroup>
+  <!-- Upstream oracle dump for the parser golden test, see Compiler/MagicTextParserGoldenTests.cs. -->
+  <ItemGroup>
+    <None Include="Builtins\TestData\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Compiler\TestData\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Integration\TestData\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Share the standalone verifier and copy the complete fixtures, including their notices, to test output only. -->
+    <Compile Include="../../tools/OutputOracle/PublicResultChecks.cs;../../tools/OutputOracle/real-files/RealFileReplay.cs" Link="Integration/%(Filename)%(Extension)" />
+    <None Include="../fixtures/real-files/**/*" Link="fixtures/real-files/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Engine/PrintfOracle.tsv" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Engine\TestData\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../samples/UploadValidation/UploadValidation.csproj" />
+    <ProjectReference Include="..\..\src\LibMagic.Managed\LibMagic.Managed.csproj" />
+    <ProjectReference Include="..\..\src\LibMagic.Managed.Database\LibMagic.Managed.Database.csproj" />
+  </ItemGroup>
+</Project>

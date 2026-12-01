@@ -1,0 +1,119 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        tfm: [net8.0, net10.0]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Find build target
+        id: sln
+        shell: bash
+        run: |
+          sln=$(ls *.slnx *.sln 2>/dev/null | head -1 || true)
+          if [ -z "$sln" ]; then
+            test_project="tests/LibMagic.Managed.Tests/LibMagic.Managed.Tests.csproj"
+            if [ -f "$test_project" ]; then
+              sln="$test_project"
+              echo "No solution file; using the test project directly."
+            fi
+          fi
+          echo "path=$sln" >> "$GITHUB_OUTPUT"
+          [ -n "$sln" ] || echo "No solution or test project found, build skipped."
+
+      - name: Build
+        if: steps.sln.outputs.path != ''
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p ci-logs
+          dotnet build "${{ steps.sln.outputs.path }}" -c Release 2>&1 | tee ci-logs/build.log
+
+      - name: Verify both packages
+        if: matrix.os == 'ubuntu-latest' && matrix.tfm == 'net10.0'
+        shell: bash
+        run: |
+          set -o pipefail
+          tools/PackageSmoke/pack.sh ci-logs/pack 2>&1 | tee -a ci-logs/build.log
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.tfm == 'net10.0'
+        with:
+          name: local-feed
+          path: ci-logs/pack/*.nupkg
+
+      - name: Test (${{ matrix.tfm }})
+        if: steps.sln.outputs.path != ''
+        env:
+          LIBMAGIC_LOAD_REPORT: ${{ github.workspace }}/ci-logs/database-load.txt
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p ci-logs
+          dotnet test "${{ steps.sln.outputs.path }}" -c Release -f ${{ matrix.tfm }} --no-build \
+            --logger "console;verbosity=normal" 2>&1 | tee ci-logs/test.log
+          tee -a "$GITHUB_STEP_SUMMARY" < ci-logs/database-load.txt
+          printf '::notice title=Database load::%s\n' "$(cat ci-logs/database-load.txt)"
+
+      # The ordinary suite above uses the default byte engine. Also run the complete
+      # search/regex oracle (including relative children) and concurrency/edge cases opted in.
+      - name: Test opt-in standard Regex prefilter
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet test tests/LibMagic.Managed.Tests -c Release -f ${{ matrix.tfm }} --no-restore -p:TestStandardRegex=true \
+            --filter 'FullyQualifiedName~SearchRegexOracleTests|FullyQualifiedName~ExactSearchTests|FullyQualifiedName~RootDispatchTests' --logger "console;verbosity=normal" 2>&1 | tee -a ci-logs/test.log
+          grep -q '"LibMagic.Managed.UseStandardRegexPrefilter": true' tests/LibMagic.Managed.Tests/bin/Release/${{ matrix.tfm }}/LibMagic.Managed.Tests.runtimeconfig.json
+
+  consume:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        major: [8, 10]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ matrix.major }}.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: local-feed
+          path: feed
+      - name: Run package consumers (JIT, trimmed, NativeAOT and browser-wasm)
+        shell: bash
+        run: |
+          set -o pipefail
+          tools/PackageSmoke/consume.sh feed ${{ matrix.major }} 2>&1 | tee consumer.log
+      - name: Report consumer failure
+        if: failure()
+        shell: bash
+        run: |
+          text=$(tail -80 consumer.log | cut -c1-400 | tail -c 3600); text=${text//%/%25}; echo "::error::${text//$'\n'/%0A}"

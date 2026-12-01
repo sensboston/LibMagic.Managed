@@ -1,0 +1,20 @@
+# Upstream magic/Magdir is imported verbatim from the file FILE5_48 tag.
+# The rule files carry no CRLF, and the parser (like upstream getline()) treats
+# CR as data, so keep Git from rewriting line endings or diffing them as text.
+third_party/file/magic/Magdir/** -text
+
+# Upstream regression fixtures are binary inputs/expected byte strings; preserve them exactly.
+third_party/file/tests/** -text
+
+# Private text magic is also a byte-level cross-platform oracle input.
+tests/LibMagic.Managed.Tests/Integration/TestData/*.magic text eol=lf
+tests/LibMagic.Managed.Tests/Engine/TestData/*.magic text eol=lf
+
+tools/OutputOracle/samples/sndhdr.* -text
+
+# Keep even text-like payloads (.prj) byte-identical with core.autocrlf=true.
+tests/fixtures/real-files/files/** binary
+tests/fixtures/real-files/*.tsv text eol=lf
+
+# Pin the optional benchmark inventory and comparison tables byte for byte.
+tests/fixtures/tika/*.tsv text eol=lf

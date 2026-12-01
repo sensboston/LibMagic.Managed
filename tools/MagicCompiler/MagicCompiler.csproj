@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Description>Build-time compiler from upstream magic/Magdir text files to binary database format.</Description>
+    <_Core>../../src/LibMagic.Managed</_Core>
+    <UseAppHost>false</UseAppHost>
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+  <!-- Bootstrap the data assembly without a circular project reference. These are
+       the same parser sources as runtime text loading, not a second grammar. -->
+  <ItemGroup>
+    <Compile Include="$(_Core)/Compiler/*.cs;$(_Core)/Internal/*.cs;$(_Core)/Engine/PosixRegex*.cs;$(_Core)/Database/MagicBinaryFormat.cs" />
+  </ItemGroup>
+</Project>

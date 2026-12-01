@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LibMagic.Managed/LibMagic.Managed.csproj" />
+    <Project Path="src/LibMagic.Managed.Database/LibMagic.Managed.Database.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/MagicCompiler/MagicCompiler.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/UploadValidation/UploadValidation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LibMagic.Managed.Tests/LibMagic.Managed.Tests.csproj" />
+  </Folder>
+</Solution>

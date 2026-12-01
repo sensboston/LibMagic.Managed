@@ -1,0 +1,27 @@
+0 string ABCD four
+0 string Xa miss-one
+0 string Yb miss-two
+0 string AB alpha
+!:mime application/x-alpha
+!:apple Alpha123
+!:ext aa/ab
+>&0 byte 0x21 bang
+0 string Qc miss-three
+1 string B! fallback
+!:mime application/x-fallback
+!:ext fb/bin
+!:apple FALLBACK
+0 string Zd miss-four
+0 string We miss-five
+0 string AB omega
+!:mime application/x-omega
+0 string \377Z hi:%s
+0 string \000B nul
+0 string/c ab folded
+0 string HDR# outer
+>4 indirect x inside:
+0 string SUB# sub
+0 name head
+>0 string SUB# named
+0 string USE# caller
+>4 use head

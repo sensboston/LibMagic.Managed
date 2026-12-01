@@ -1,0 +1,10 @@
+bin/
+obj/
+artifacts/
+TestResults/
+ci-logs/
+*.user
+.vs/
+__pycache__/
+
+BenchmarkDotNet.Artifacts/

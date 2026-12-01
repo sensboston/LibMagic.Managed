@@ -1,0 +1,120 @@
+# FILE5_48	case	flags(hex)	bytes_max	input(base64)	native output (LF as \n)
+gzip	0	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	gzip compressed data, original size modulo 2^32 14
+gzip	2000000	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	gzip compressed data, original size modulo 2^32 14
+gzip	4	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	JSON text data (gzip compressed data, original size modulo 2^32 14)
+gzip	2000004	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	JSON text data
+gzip	1004	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	gzip compressed data, original size modulo 2^32 14
+gzip	14	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	application/json
+gzip	404	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	us-ascii
+gzip	414	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	application/json; charset=us-ascii compressed-encoding=application/gzip; charset=binary
+gzip	2000414	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	application/json; charset=us-ascii
+gzip	1414	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	application/gzip; charset=binary
+gzip	4000004	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	ERROR:[zlib: Fork is required to uncompress, but disabled] (gzip compressed data, original size modulo 2^32 14)
+gzip	4000014	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	application/x-decompression-error-zlib-Fork-is-required-to-uncompress--but-disabled
+gzip	124	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	JSON text data\n- , ASCII text (gzip compressed data, original size modulo 2^32 14\n- data)
+gzip	1000004	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	??? (gz/tgz/tpz/ipk/vbox-extpack/svgz/blend/dia/gnucash/rdata/xoj)
+gzip	804	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAA==	UNKNUNKN (UNKNUNKN)
+zlib	0	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	zlib compressed data
+zlib	2000000	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	zlib compressed data
+zlib	4	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	JSON text data (zlib compressed data)
+zlib	2000004	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	JSON text data
+zlib	1004	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	zlib compressed data
+zlib	14	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	application/json
+zlib	404	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	us-ascii
+zlib	414	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	application/json; charset=us-ascii compressed-encoding=application/zlib; charset=binary
+zlib	2000414	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	application/json; charset=us-ascii
+zlib	1414	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	application/zlib; charset=binary
+zlib	4000004	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	ERROR:[zlib: Fork is required to uncompress, but disabled] (zlib compressed data)
+zlib	4000014	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	application/x-decompression-error-zlib-Fork-is-required-to-uncompress--but-disabled
+zlib	124	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	JSON text data\n- , ASCII text (zlib compressed data\n- data)
+zlib	1000004	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	??? (???)
+zlib	804	7340032	eJyrVipLLSrOzM9TsjKs5QIAJu4EuA==	UNKNUNKN (UNKNUNKN)
+empty-payload	4	7340032	H4sIAAAAAAAA/wMAAAAAAAAAAAA=	empty (gzip compressed data, original size modulo 2^32 0)
+empty-payload	2000004	7340032	H4sIAAAAAAAA/wMAAAAAAAAAAAA=	empty
+empty-payload	404	7340032	H4sIAAAAAAAA/wMAAAAAAAAAAAA=	binary
+empty-payload	414	7340032	H4sIAAAAAAAA/wMAAAAAAAAAAAA=	application/x-empty; charset=binary compressed-encoding=application/gzip; charset=binary
+one-byte-payload	4	7340032	H4sIAAAAAAAA/6sAAIMW3IwBAAAA	very short file (no magic) (gzip compressed data, original size modulo 2^32 1)
+one-byte-payload	2000004	7340032	H4sIAAAAAAAA/6sAAIMW3IwBAAAA	very short file (no magic)
+one-byte-payload	404	7340032	H4sIAAAAAAAA/6sAAIMW3IwBAAAA	binary
+one-byte-payload	414	7340032	H4sIAAAAAAAA/6sAAIMW3IwBAAAA	application/octet-stream; charset=binary compressed-encoding=application/gzip; charset=binary
+tar-gzip	4	7340032	H4sIAAAAAAAA/0vNKymq1CupKGGgHTAAAjMTEzANBOg0Fra5mbEpg4IBDd0EB6XFJYlFQCvpYdcoGAWjYBQMIgAAZVkR5wAGAAA=	POSIX tar archive (gzip compressed data, original size modulo 2^32 1536)
+tar-gzip	2000004	7340032	H4sIAAAAAAAA/0vNKymq1CupKGGgHTAAAjMTEzANBOg0Fra5mbEpg4IBDd0EB6XFJYlFQCvpYdcoGAWjYBQMIgAAZVkR5wAGAAA=	POSIX tar archive
+tar-gzip	404	7340032	H4sIAAAAAAAA/0vNKymq1CupKGGgHTAAAjMTEzANBOg0Fra5mbEpg4IBDd0EB6XFJYlFQCvpYdcoGAWjYBQMIgAAZVkR5wAGAAA=	binary
+tar-gzip	414	7340032	H4sIAAAAAAAA/0vNKymq1CupKGGgHTAAAjMTEzANBOg0Fra5mbEpg4IBDd0EB6XFJYlFQCvpYdcoGAWjYBQMIgAAZVkR5wAGAAA=	application/x-tar; charset=binary compressed-encoding=application/gzip; charset=binary
+nested	4	7340032	H4sIAAAAAAAA/6uYszpMy1tX69yZ88GbjNY8ZWJQe8eyAwD+6azDFgAAAA==	zlib compressed data (gzip compressed data, original size modulo 2^32 22)
+nested	2000004	7340032	H4sIAAAAAAAA/6uYszpMy1tX69yZ88GbjNY8ZWJQe8eyAwD+6azDFgAAAA==	zlib compressed data
+nested	404	7340032	H4sIAAAAAAAA/6uYszpMy1tX69yZ88GbjNY8ZWJQe8eyAwD+6azDFgAAAA==	binary
+nested	414	7340032	H4sIAAAAAAAA/6uYszpMy1tX69yZ88GbjNY8ZWJQe8eyAwD+6azDFgAAAA==	application/zlib; charset=binary compressed-encoding=application/gzip; charset=binary
+two-members	4	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAB+LCAAAAAAAAP+rqKwCAGe6jusDAAAA	JSON text data (gzip compressed data, original size modulo 2^32 3)
+two-members	2000004	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAB+LCAAAAAAAAP+rqKwCAGe6jusDAAAA	JSON text data
+two-members	404	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAB+LCAAAAAAAAP+rqKwCAGe6jusDAAAA	us-ascii
+two-members	414	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgAfV3aNDgAAAB+LCAAAAAAAAP+rqKwCAGe6jusDAAAA	application/json; charset=us-ascii compressed-encoding=application/gzip; charset=binary
+optional-fields	4	7340032	H4sIHgAAAAAA/wQAYWJjZG5hbWUudHh0AGNvbW1lbnQAAACrVipLLSrOzM9TsjKs5QIAH1d2jQ4AAAA=	JSON text data (gzip compressed data, has CRC, extra field, has comment, original size modulo 2^32 14)
+optional-fields	2000004	7340032	H4sIHgAAAAAA/wQAYWJjZG5hbWUudHh0AGNvbW1lbnQAAACrVipLLSrOzM9TsjKs5QIAH1d2jQ4AAAA=	JSON text data
+optional-fields	404	7340032	H4sIHgAAAAAA/wQAYWJjZG5hbWUudHh0AGNvbW1lbnQAAACrVipLLSrOzM9TsjKs5QIAH1d2jQ4AAAA=	us-ascii
+optional-fields	414	7340032	H4sIHgAAAAAA/wQAYWJjZG5hbWUudHh0AGNvbW1lbnQAAACrVipLLSrOzM9TsjKs5QIAH1d2jQ4AAAA=	application/json; charset=us-ascii compressed-encoding=application/gzip; charset=binary
+no-gzip-trailer	4	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgA=	JSON text data (gzip compressed data, original size modulo 2^32 189868)
+no-gzip-trailer	2000004	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgA=	JSON text data
+no-gzip-trailer	404	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgA=	us-ascii
+no-gzip-trailer	414	7340032	H4sIAAAAAAAA/6tWKkstKs7Mz1OyMqzlAgA=	application/json; charset=us-ascii compressed-encoding=application/gzip; charset=binary
+partial-zlib	4	7340032	eJyrVipLLSrOzM9TsjKs	ASCII text, with no line terminators (Non-ISO extended-ASCII text, with no line terminators)
+partial-zlib	2000004	7340032	eJyrVipLLSrOzM9TsjKs	ASCII text, with no line terminators
+partial-zlib	404	7340032	eJyrVipLLSrOzM9TsjKs	us-ascii
+partial-zlib	414	7340032	eJyrVipLLSrOzM9TsjKs	text/plain; charset=us-ascii compressed-encoding=text/plain; charset=unknown-8bit
+non-wrapper	4	7340032	b3JkaW5hcnkgdGV4dAo=	ASCII text
+non-wrapper	2000004	7340032	b3JkaW5hcnkgdGV4dAo=	ASCII text
+non-wrapper	404	7340032	b3JkaW5hcnkgdGV4dAo=	us-ascii
+non-wrapper	414	7340032	b3JkaW5hcnkgdGV4dAo=	text/plain; charset=us-ascii
+bad-fcheck	4	7340032	eABhYmM=	data
+bad-fcheck	2000004	7340032	eABhYmM=	data
+bad-fcheck	404	7340032	eABhYmM=	binary
+bad-fcheck	414	7340032	eABhYmM=	application/octet-stream; charset=binary
+one-byte	4	7340032	Hw==	very short file (no magic)
+one-byte	2000004	7340032	Hw==	very short file (no magic)
+one-byte	404	7340032	Hw==	binary
+one-byte	414	7340032	Hw==	application/octet-stream; charset=binary
+short-gzip	4	7340032	H4s=	ERROR:[zlib: File too short] (data)
+short-gzip	2000004	7340032	H4s=	ERROR:[zlib: File too short]
+short-gzip	404	7340032	H4s=	application/x-decompression-error-zlib-File-too-short
+short-gzip	414	7340032	H4s=	application/x-decompression-error-zlib-File-too-short compressed-encoding=application/octet-stream; charset=binary
+short-extra	4	7340032	H4sIBAAAAAAA//8=	ERROR:[zlib: File too short] (gzip compressed data, extra field, original size modulo 2^32 4294901760 gzip compressed data, reserved method, ASCII, has CRC, extra field, has comment, encrypted, from FAT filesystem (MS-DOS, OS/2, NT), original size modulo 2^32 4294901760)
+short-extra	2000004	7340032	H4sIBAAAAAAA//8=	ERROR:[zlib: File too short]
+short-extra	404	7340032	H4sIBAAAAAAA//8=	application/x-decompression-error-zlib-File-too-short
+short-extra	414	7340032	H4sIBAAAAAAA//8=	application/x-decompression-error-zlib-File-too-short compressed-encoding=application/gzip; charset=binary
+short-name	4	7340032	H4sICAAAAAAA/25vbnRlcm1pbmF0ZWQ=	ERROR:[zlib: File too short] (gzip compressed data, was "nonterminated", original size modulo 2^32 1684370529)
+short-name	2000004	7340032	H4sICAAAAAAA/25vbnRlcm1pbmF0ZWQ=	ERROR:[zlib: File too short]
+short-name	404	7340032	H4sICAAAAAAA/25vbnRlcm1pbmF0ZWQ=	application/x-decompression-error-zlib-File-too-short
+short-name	414	7340032	H4sICAAAAAAA/25vbnRlcm1pbmF0ZWQ=	application/x-decompression-error-zlib-File-too-short compressed-encoding=application/gzip; charset=binary
+short-comment	4	7340032	H4sIEAAAAAAA/25vbnRlcm1pbmF0ZWQ=	ERROR:[zlib: File too short] (gzip compressed data, has comment, original size modulo 2^32 1684370529)
+short-comment	2000004	7340032	H4sIEAAAAAAA/25vbnRlcm1pbmF0ZWQ=	ERROR:[zlib: File too short]
+short-comment	404	7340032	H4sIEAAAAAAA/25vbnRlcm1pbmF0ZWQ=	application/x-decompression-error-zlib-File-too-short
+short-comment	414	7340032	H4sIEAAAAAAA/25vbnRlcm1pbmF0ZWQ=	application/x-decompression-error-zlib-File-too-short compressed-encoding=application/gzip; charset=binary
+short-hcrc	4	7340032	H4sIAgAAAAAA/3g=	ERROR:[zlib: File too short] (gzip compressed data, has CRC, original size modulo 2^32 2029977600 gzip compressed data, reserved method, was "", has comment, encrypted, from FAT filesystem (MS-DOS, OS/2, NT), original size modulo 2^32 2029977600)
+short-hcrc	2000004	7340032	H4sIAgAAAAAA/3g=	ERROR:[zlib: File too short]
+short-hcrc	404	7340032	H4sIAgAAAAAA/3g=	application/x-decompression-error-zlib-File-too-short
+short-hcrc	414	7340032	H4sIAgAAAAAA/3g=	application/x-decompression-error-zlib-File-too-short compressed-encoding=application/gzip; charset=binary
+invalid-block	4	7340032	H4sIAAAAAAAA/wc=	ERROR:[zlib: invalid block type] (gzip compressed data, original size modulo 2^32 134152192)
+invalid-block	2000004	7340032	H4sIAAAAAAAA/wc=	ERROR:[zlib: invalid block type]
+invalid-block	404	7340032	H4sIAAAAAAAA/wc=	application/x-decompression-error-zlib-invalid-block-type
+invalid-block	414	7340032	H4sIAAAAAAAA/wc=	application/x-decompression-error-zlib-invalid-block-type compressed-encoding=application/gzip; charset=binary
+zlib-header-only	4	7340032	eJw=	empty (Non-ISO extended-ASCII text, with no line terminators)
+zlib-header-only	2000004	7340032	eJw=	empty
+zlib-header-only	404	7340032	eJw=	binary
+zlib-header-only	414	7340032	eJw=	application/x-empty; charset=binary compressed-encoding=text/plain; charset=unknown-8bit
+zlib-dictionary	4	7340032	eLsCTQEnAwAAAAAB	ERROR:[zlib: need dictionary] (zlib compressed data)
+zlib-dictionary	2000004	7340032	eLsCTQEnAwAAAAAB	ERROR:[zlib: need dictionary]
+zlib-dictionary	404	7340032	eLsCTQEnAwAAAAAB	application/x-decompression-error-zlib-need-dictionary
+zlib-dictionary	414	7340032	eLsCTQEnAwAAAAAB	application/x-decompression-error-zlib-need-dictionary compressed-encoding=application/zlib; charset=binary
+utf8	4	7340032	eJxLys/Lyi8t0lFITkw7vFKRCwA1ngYN	Unicode text, UTF-8 text (zlib compressed data)
+utf8	2000004	7340032	eJxLys/Lyi8t0lFITkw7vFKRCwA1ngYN	Unicode text, UTF-8 text
+utf8	404	7340032	eJxLys/Lyi8t0lFITkw7vFKRCwA1ngYN	utf-8
+utf8	414	7340032	eJxLys/Lyi8t0lFITkw7vFKRCwA1ngYN	text/plain; charset=utf-8 compressed-encoding=application/zlib; charset=binary
+bounded	2000004	0	H4sIAAAAAAAA/3N0HAWjYBSMglEw3AAXANFXUTrdBQAA	empty
+bounded	2000004	1	H4sIAAAAAAAA/3N0HAWjYBSMglEw3AAXANFXUTrdBQAA	very short file (no magic)
+bounded	2000004	2	H4sIAAAAAAAA/3N0HAWjYBSMglEw3AAXANFXUTrdBQAA	ERROR:[zlib: File too short]
+bounded	2000004	10	H4sIAAAAAAAA/3N0HAWjYBSMglEw3AAXANFXUTrdBQAA	ERROR:[zlib: File too short]
+bounded	2000004	16	H4sIAAAAAAAA/3N0HAWjYBSMglEw3AAXANFXUTrdBQAA	ASCII text, with no line terminators
+bounded	2000004	64	H4sIAAAAAAAA/3N0HAWjYBSMglEw3AAXANFXUTrdBQAA	ASCII text, with no line terminators
+bounded	2000004	300	H4sIAAAAAAAA/3N0HAWjYBSMglEw3AAXANFXUTrdBQAA	ASCII text, with no line terminators
+bounded	2000004	301	H4sIAAAAAAAA/3N0HAWjYBSMglEw3AAXANFXUTrdBQAA	ASCII text, with very long lines (301), with no line terminators
+bounded	2000004	1501	H4sIAAAAAAAA/3N0HAWjYBSMglEw3AAXANFXUTrdBQAA	ASCII text, with very long lines (1500)

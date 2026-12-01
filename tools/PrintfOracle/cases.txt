@@ -1,0 +1,503 @@
+%d	i32	0
+%d	i32	1
+%d	i32	42
+%s	str	hello world
+%s	str	
+%s	str	he\nllo
+%.6s	str	hello world
+%.6s	str	
+%.6s	str	he\nllo
+%c	i8	0
+%c	i8	1
+%c	i8	42
+%u	u32	0
+%u	u32	1
+%u	u32	42
+%.64s	str	hello world
+%.64s	str	
+%.64s	str	he\nllo
+%.256s	str	hello world
+%.256s	str	
+%.256s	str	he\nllo
+%.254s	str	hello world
+%.254s	str	
+%.254s	str	he\nllo
+%#x	u32	0
+%#x	u32	1
+%#x	u32	42
+%.24s	str	hello world
+%.24s	str	
+%.24s	str	he\nllo
+%#llx	u64	0
+%#llx	u64	1
+%#llx	u64	42
+%-.32s	str	hello world
+%-.32s	str	
+%-.32s	str	he\nllo
+%-.64s	str	hello world
+%-.64s	str	
+%-.64s	str	he\nllo
+%.4s	str	hello world
+%.4s	str	
+%.4s	str	he\nllo
+%x	u32	0
+%x	u32	1
+%x	u32	42
+%.2f	f64	0
+%.2f	f64	1
+%.2f	f64	1.5
+%.32s	str	hello world
+%.32s	str	
+%.32s	str	he\nllo
+%03u	u32	0
+%03u	u32	1
+%03u	u32	42
+%-4.4s	str	hello world
+%-4.4s	str	
+%-4.4s	str	he\nllo
+%6.6s	str	hello world
+%6.6s	str	
+%6.6s	str	he\nllo
+%#c	i8	0
+%#c	i8	1
+%#c	i8	42
+%#8.8x	u32	0
+%#8.8x	u32	1
+%#8.8x	u32	42
+%-.4s	str	hello world
+%-.4s	str	
+%-.4s	str	he\nllo
+%lld	i64	0
+%lld	i64	1
+%lld	i64	42
+%llu	u64	0
+%llu	u64	1
+%llu	u64	42
+%-.60s	str	hello world
+%-.60s	str	
+%-.60s	str	he\nllo
+%-.7s	str	hello world
+%-.7s	str	
+%-.7s	str	he\nllo
+%-.12s	str	hello world
+%-.12s	str	
+%-.12s	str	he\nllo
+%2.2x	u32	0
+%2.2x	u32	1
+%2.2x	u32	42
+%-.11s	str	hello world
+%-.11s	str	
+%-.11s	str	he\nllo
+%-.40s	str	hello world
+%-.40s	str	
+%-.40s	str	he\nllo
+%-.155s	str	hello world
+%-.155s	str	
+%-.155s	str	he\nllo
+%o	u32	0
+%o	u32	1
+%o	u32	42
+%#4.4x	u32	0
+%#4.4x	u32	1
+%#4.4x	u32	42
+%.15s	str	hello world
+%.15s	str	
+%.15s	str	he\nllo
+%.2s	str	hello world
+%.2s	str	
+%.2s	str	he\nllo
+%-.8s	str	hello world
+%-.8s	str	
+%-.8s	str	he\nllo
+%-.3s	str	hello world
+%-.3s	str	
+%-.3s	str	he\nllo
+%-.1s	str	hello world
+%-.1s	str	
+%-.1s	str	he\nllo
+%-0.13s	str	hello world
+%-0.13s	str	
+%-0.13s	str	he\nllo
+%#16.16llx	u64	0
+%#16.16llx	u64	1
+%#16.16llx	u64	42
+%-.13s	str	hello world
+%-.13s	str	
+%-.13s	str	he\nllo
+%i	i32	0
+%i	i32	1
+%i	i32	42
+%.11s	str	hello world
+%.11s	str	
+%.11s	str	he\nllo
+%08x	u32	0
+%08x	u32	1
+%08x	u32	42
+%.8s	str	hello world
+%.8s	str	
+%.8s	str	he\nllo
+%3.3s	str	hello world
+%3.3s	str	
+%3.3s	str	he\nllo
+%0.10s	str	hello world
+%0.10s	str	
+%0.10s	str	he\nllo
+%0.13s	str	hello world
+%0.13s	str	
+%0.13s	str	he\nllo
+%.12s	str	hello world
+%.12s	str	
+%.12s	str	he\nllo
+%.8x	u32	0
+%.8x	u32	1
+%.8x	u32	42
+%.4x	u32	0
+%.4x	u32	1
+%.4x	u32	42
+%.1s	str	hello world
+%.1s	str	
+%.1s	str	he\nllo
+%-.254s	str	hello world
+%-.254s	str	
+%-.254s	str	he\nllo
+%02d	i32	0
+%02d	i32	1
+%02d	i32	42
+%.2x	u32	0
+%.2x	u32	1
+%.2x	u32	42
+%.128s	str	hello world
+%.128s	str	
+%.128s	str	he\nllo
+%X	u32	0
+%X	u32	1
+%X	u32	42
+%02X	u32	0
+%02X	u32	1
+%02X	u32	42
+%.2d	i32	0
+%.2d	i32	1
+%.2d	i32	42
+%.4d	i32	0
+%.4d	i32	1
+%.4d	i32	42
+%0.4s	str	hello world
+%0.4s	str	
+%0.4s	str	he\nllo
+%0.16s	str	hello world
+%0.16s	str	
+%0.16s	str	he\nllo
+%#2.2x	u32	0
+%#2.2x	u32	1
+%#2.2x	u32	42
+%4.4x	u32	0
+%4.4x	u32	1
+%4.4x	u32	42
+%16.16llx	u64	0
+%16.16llx	u64	1
+%16.16llx	u64	42
+%-.2s	str	hello world
+%-.2s	str	
+%-.2s	str	he\nllo
+%-.66s	str	hello world
+%-.66s	str	
+%-.66s	str	he\nllo
+%-.80s	str	hello world
+%-.80s	str	
+%-.80s	str	he\nllo
+%04x	u32	0
+%04x	u32	1
+%04x	u32	42
+%03x	u32	0
+%03x	u32	1
+%03x	u32	42
+%.3s	str	hello world
+%.3s	str	
+%.3s	str	he\nllo
+%02u	u32	0
+%02u	u32	1
+%02u	u32	42
+%.16s	str	hello world
+%.16s	str	
+%.16s	str	he\nllo
+%.14s	str	hello world
+%.14s	str	
+%.14s	str	he\nllo
+%.10s	str	hello world
+%.10s	str	
+%.10s	str	he\nllo
+%.20s	str	hello world
+%.20s	str	
+%.20s	str	he\nllo
+%04X	u32	0
+%04X	u32	1
+%04X	u32	42
+%#08x	u32	0
+%#08x	u32	1
+%#08x	u32	42
+%.40s	str	hello world
+%.40s	str	
+%.40s	str	he\nllo
+%04u	u32	0
+%04u	u32	1
+%04u	u32	42
+%08X	u32	0
+%08X	u32	1
+%08X	u32	42
+%.50s	str	hello world
+%.50s	str	
+%.50s	str	he\nllo
+%.48s	str	hello world
+%.48s	str	
+%.48s	str	he\nllo
+%-5.5s	str	hello world
+%-5.5s	str	
+%-5.5s	str	he\nllo
+%#-.4x	u32	0
+%#-.4x	u32	1
+%#-.4x	u32	42
+%-3s	str	hello world
+%-3s	str	
+%-3s	str	he\nllo
+%-s	str	hello world
+%-s	str	
+%-s	str	he\nllo
+%-.5s	str	hello world
+%-.5s	str	
+%-.5s	str	he\nllo
+%-.6s	str	hello world
+%-.6s	str	
+%-.6s	str	he\nllo
+%#-.8x	u32	0
+%#-.8x	u32	1
+%#-.8x	u32	42
+%11.11s	str	hello world
+%11.11s	str	
+%11.11s	str	he\nllo
+%llx	u64	0
+%llx	u64	1
+%llx	u64	42
+%-2.2s	str	hello world
+%-2.2s	str	
+%-2.2s	str	he\nllo
+%0llx	u64	0
+%0llx	u64	1
+%0llx	u64	42
+%#08X	u32	0
+%#08X	u32	1
+%#08X	u32	42
+%0.12s	str	hello world
+%0.12s	str	
+%0.12s	str	he\nllo
+%-12.12s	str	hello world
+%-12.12s	str	
+%-12.12s	str	he\nllo
+%2.2s	str	hello world
+%2.2s	str	
+%2.2s	str	he\nllo
+%4.4s	str	hello world
+%4.4s	str	
+%4.4s	str	he\nllo
+%-11.96s	str	hello world
+%-11.96s	str	
+%-11.96s	str	he\nllo
+%0.3s	str	hello world
+%0.3s	str	
+%0.3s	str	he\nllo
+%-0.4s	str	hello world
+%-0.4s	str	
+%-0.4s	str	he\nllo
+%-0.3s	str	hello world
+%-0.3s	str	
+%-0.3s	str	he\nllo
+%-.512s	str	hello world
+%-.512s	str	
+%-.512s	str	he\nllo
+%%	u32	0
+%%	u32	1
+%%	u32	42
+%g	f64	0
+%g	f64	1
+%g	f64	1.5
+%.2u	u32	0
+%.2u	u32	1
+%.2u	u32	42
+%-.14s	str	hello world
+%-.14s	str	
+%-.14s	str	he\nllo
+%0.80s	str	hello world
+%0.80s	str	
+%0.80s	str	he\nllo
+%-0.9s	str	hello world
+%-0.9s	str	
+%-0.9s	str	he\nllo
+%8.8x	u32	0
+%8.8x	u32	1
+%8.8x	u32	42
+%2.2X	u32	0
+%2.2X	u32	1
+%2.2X	u32	42
+%-.112s	str	hello world
+%-.112s	str	
+%-.112s	str	he\nllo
+%0.6s	str	hello world
+%0.6s	str	
+%0.6s	str	he\nllo
+%-.10s	str	hello world
+%-.10s	str	
+%-.10s	str	he\nllo
+%#X	u32	0
+%#X	u32	1
+%#X	u32	42
+%8x	u32	0
+%8x	u32	1
+%8x	u32	42
+%-.48s	str	hello world
+%-.48s	str	
+%-.48s	str	he\nllo
+%#02x	u32	0
+%#02x	u32	1
+%#02x	u32	42
+%.31s	str	hello world
+%.31s	str	
+%.31s	str	he\nllo
+%.7s	str	hello world
+%.7s	str	
+%.7s	str	he\nllo
+%04d	i32	0
+%04d	i32	1
+%04d	i32	42
+%#04x	u32	0
+%#04x	u32	1
+%#04x	u32	42
+%-0.2s	str	hello world
+%-0.2s	str	
+%-0.2s	str	he\nllo
+%-.24s	str	hello world
+%-.24s	str	
+%-.24s	str	he\nllo
+%f	f64	0
+%f	f64	1
+%f	f64	1.5
+%15.15s	str	hello world
+%15.15s	str	
+%15.15s	str	he\nllo
+%0x	u32	0
+%0x	u32	1
+%0x	u32	42
+%-.15s	str	hello world
+%-.15s	str	
+%-.15s	str	he\nllo
+%.63s	str	hello world
+%.63s	str	
+%.63s	str	he\nllo
+%-1.1s	str	hello world
+%-1.1s	str	
+%-1.1s	str	he\nllo
+%#2x	u32	0
+%#2x	u32	1
+%#2x	u32	42
+%#4x	u32	0
+%#4x	u32	1
+%#4x	u32	42
+%-8.8s	str	hello world
+%-8.8s	str	
+%-8.8s	str	he\nllo
+%.25s	str	hello world
+%.25s	str	
+%.25s	str	he\nllo
+%-.56s	str	hello world
+%-.56s	str	
+%-.56s	str	he\nllo
+%F	f64	0
+%F	f64	1
+%F	f64	1.5
+%#016llx	u64	0
+%#016llx	u64	1
+%#016llx	u64	42
+%#d	i32	0
+%#d	i32	1
+%#d	i32	42
+%-12345X	u32	0
+%-12345X	u32	1
+%-12345X	u32	42
+%-.54s	str	hello world
+%-.54s	str	
+%-.54s	str	he\nllo
+%02x	u32	0
+%02x	u32	1
+%02x	u32	42
+%1.1s	str	hello world
+%1.1s	str	
+%1.1s	str	he\nllo
+%-3.3s	str	hello world
+%-3.3s	str	
+%-3.3s	str	he\nllo
+%.9s	str	hello world
+%.9s	str	
+%.9s	str	he\nllo
+%-.20s	str	hello world
+%-.20s	str	
+%-.20s	str	he\nllo
+%-.9s	str	hello world
+%-.9s	str	
+%-.9s	str	he\nllo
+%-10.10s	str	hello world
+%-10.10s	str	
+%-10.10s	str	he\nllo
+%.36s	str	hello world
+%.36s	str	
+%.36s	str	he\nllo
+%-3.8s	str	hello world
+%-3.8s	str	
+%-3.8s	str	he\nllo
+%-.38s	str	hello world
+%-.38s	str	
+%-.38s	str	he\nllo
+%-.42s	str	hello world
+%-.42s	str	
+%-.42s	str	he\nllo
+%.5s	str	hello world
+%.5s	str	
+%.5s	str	he\nllo
+%-.19s	str	hello world
+%-.19s	str	
+%-.19s	str	he\nllo
+%.23s	str	hello world
+%.23s	str	
+%.23s	str	he\nllo
+%-.33s	str	hello world
+%-.33s	str	
+%-.33s	str	he\nllo
+%#x	u32	255
+%#o	u32	0
+%#o	u32	1
+%#o	u32	8
+%#.0x	u32	0
+%#.4x	u32	0
+%#.4o	u32	1
+%.0d	i32	0
+%.0d	i32	42
+%+d	i32	42
+%+d	i32	-42
+% d	i32	42
+% d	i32	-42
+%05d	i32	6
+%05.3d	i32	6
+%#05x	u32	255
+%#05x	u32	0
+%-12345X	u32	255
+%#c	i32	65
+%Lo	u64	255
+%#016llx	u64	255
+%-.4s	str	hi
+%0.3s	str	ok
+%.0s	str	abc
+%10.3s	str	hello
+%5c	i32	65
+%-5c	i32	65
+%c	i32	0
+%c	i32	256
+%c	i32	-1
+%s	str	<NULL>
+%%	str	

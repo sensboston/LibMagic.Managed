@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Fully managed C# port of libmagic (file type identification engine and magic(5) compiler).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../LibMagic.Managed.Database/LibMagic.Managed.Database.csproj" />
+  </ItemGroup>
+</Project>

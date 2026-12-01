@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/LibMagic.Managed/LibMagic.Managed.csproj" />
+    <Compile Include="../PublicResultChecks.cs" />
+    <None Include="../../../tests/fixtures/real-files/*.tsv" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,114 @@
+name: differential fuzz
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diff-fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: UTC
+      LC_ALL: C
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build pinned FILE5_48
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf automake libtool zlib1g-dev libbz2-dev liblzma-dev libzstd-dev
+          bench/tika/build-native.sh "$RUNNER_TEMP/native"
+          gcc -O2 -I"$RUNNER_TEMP/native/src" tools/DiffFuzz/native.c "$RUNNER_TEMP/native/src/.libs/libmagic.a" -lz -lbz2 -llzma -lzstd -o "$RUNNER_TEMP/diff-native"
+      - name: Build managed driver
+        run: dotnet build tools/DiffFuzz/managed/DiffFuzz.csproj -c Release -f net10.0
+      - name: Mutate and compare description and MIME
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/diff-fuzz
+          python3 tools/DiffFuzz/generate.py third_party/file/tests:tests/fixtures/real-files/files "$RUNNER_TEMP/inputs" 20000 42
+          "$RUNNER_TEMP/diff-native" third_party/file/magic/Magdir "$RUNNER_TEMP/inputs.list" > artifacts/diff-fuzz/native.out
+          dotnet tools/DiffFuzz/managed/bin/Release/net10.0/DiffFuzz.dll "$RUNNER_TEMP/inputs.list" > artifacts/diff-fuzz/managed.out
+          cp "$RUNNER_TEMP/inputs.list" artifacts/diff-fuzz/inputs.list
+          python3 tools/DiffFuzz/compare.py artifacts/diff-fuzz/native.out artifacts/diff-fuzz/managed.out artifacts/diff-fuzz/inputs.list | tee artifacts/diff-fuzz/summary.txt
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f artifacts/diff-fuzz/summary.txt ]]; then
+            { echo '### DiffFuzz: seed 42, 20,000 inputs'; echo '```text'; cat artifacts/diff-fuzz/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diff-fuzz-seed-42
+          path: artifacts/diff-fuzz/
+
+  extended:
+    name: extended fuzz and Tika parity
+    # Opt in explicitly; ordinary pushes and PRs never download Tika.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: UTC
+      LC_ALL: C
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Build reference and managed workers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf automake libtool zlib1g-dev libbz2-dev liblzma-dev libzstd-dev
+          bench/tika/build-native.sh "$RUNNER_TEMP/native"
+          gcc -O2 -I"$RUNNER_TEMP/native/src" tools/DiffFuzz/native.c "$RUNNER_TEMP/native/src/.libs/libmagic.a" -lz -lbz2 -llzma -lzstd -o "$RUNNER_TEMP/diff-native"
+          dotnet build tools/DiffFuzz/managed/DiffFuzz.csproj -c Release -f net10.0
+          dotnet build bench/tika/TikaBench.csproj -c Release
+      - name: Prepare verified Tika seeds
+        run: |
+          pin=$(cd bench/tika && python3 -c 'from prepare import PIN; print(PIN)')
+          curl -fsSL --retry 2 "https://codeload.github.com/apache/tika/tar.gz/$pin" -o "$RUNNER_TEMP/tika.tar.gz"
+          python3 bench/tika/prepare.py "$RUNNER_TEMP/tika.tar.gz" "$RUNNER_TEMP/tika"
+      - name: Extended comparisons
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/extended
+          status=0
+          for seed in 1 2 3 42; do
+            seeds=third_party/file/tests:tests/fixtures/real-files/files
+            if [[ $seed == 42 ]]; then seeds="$seeds:$RUNNER_TEMP/tika"; fi
+            dir=artifacts/extended/seed-$seed
+            mkdir -p "$dir"
+            python3 tools/DiffFuzz/generate.py "$seeds" "$RUNNER_TEMP/inputs-$seed" 20000 "$seed"
+            "$RUNNER_TEMP/diff-native" third_party/file/magic/Magdir "$RUNNER_TEMP/inputs-$seed.list" > "$dir/native.out"
+            dotnet tools/DiffFuzz/managed/bin/Release/net10.0/DiffFuzz.dll "$RUNNER_TEMP/inputs-$seed.list" > "$dir/managed.out"
+            echo "seed=$seed; Tika=$([[ $seed == 42 ]] && echo yes || echo no)" | tee -a artifacts/extended/summary.txt
+            python3 tools/DiffFuzz/compare.py "$dir/native.out" "$dir/managed.out" "$RUNNER_TEMP/inputs-$seed.list" | tee -a artifacts/extended/summary.txt || status=1
+          done
+          for tfm in net8.0 net10.0; do
+            echo "Tika $tfm" | tee -a artifacts/extended/summary.txt
+            python3 tools/DiffFuzz/tika-parity.py "$RUNNER_TEMP/tika" "$RUNNER_TEMP/native/native-worker" "bench/tika/bin/Release/$tfm/TikaBench.dll" "artifacts/extended/$tfm" | tee -a artifacts/extended/summary.txt || status=1
+          done
+          exit "$status"
+      - name: Summary
+        if: always()
+        shell: bash
+        run: |
+          if test -f artifacts/extended/summary.txt; then
+            { echo '### Extended fuzz and Tika parity'; echo '```text'; cat artifacts/extended/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extended-diff-fuzz
+          path: artifacts/extended/

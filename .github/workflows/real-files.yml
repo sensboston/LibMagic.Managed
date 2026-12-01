@@ -1,0 +1,65 @@
+name: real-file oracle
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: &oracle-paths
+      - 'tests/fixtures/real-files/**'
+      - 'tools/OutputOracle/**'
+      - 'src/LibMagic.Managed/Engine/PosixRegex*.cs'
+      - 'src/LibMagic.Managed/Engine/SearchRegexEvaluator.cs'
+      - 'src/LibMagic.Managed/Engine/RootDispatch.cs'
+      - 'src/LibMagic.Managed/Engine/SoftMagicEngine.cs'
+      - 'src/LibMagic.Managed/MagicDatabase.cs'
+      - 'third_party/file/magic/Magdir/**'
+      - 'tests/LibMagic.Managed.Tests/Compiler/TestData/oracle-fileorder.txt.gz'
+      - 'tests/LibMagic.Managed.Tests/Integration/TestData/annotations.tsv.gz'
+      - '.gitattributes'
+      - '.github/workflows/real-files.yml'
+  push:
+    branches: [main]
+    paths: *oracle-paths
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PILOT: tools/OutputOracle/real-files
+      FIXTURES: tests/fixtures/real-files
+      LC_ALL: C
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Check the independent FILE5_48 capture
+        run: |
+          tools/OutputOracle/regenerate.sh --real-files "$FIXTURES/files" "$RUNNER_TEMP/native.tsv"
+          cmp "$FIXTURES/native.tsv" "$RUNNER_TEMP/native.tsv"
+      - name: Compare the managed outputs
+        shell: bash
+        run: |
+          dotnet build "$PILOT/RealFiles.csproj" -c Release
+          mkdir -p artifacts/real-files
+          status=0
+          for tfm in net8.0 net10.0; do
+            for mode in default standard-regex; do
+              options=()
+              if [[ $mode == standard-regex ]]; then options+=(--standard-regex); fi
+              report=artifacts/real-files/$tfm-$mode.tsv
+              dotnet run --project "$PILOT/RealFiles.csproj" -c Release --no-build -f "$tfm" -- "$FIXTURES/files" "$report" "${options[@]}" | tee "$RUNNER_TEMP/$tfm.log" || status=1
+              cat "$RUNNER_TEMP/$tfm.log" >> "$GITHUB_STEP_SUMMARY"
+              if [[ -f $report ]]; then echo "::notice title=$tfm $mode::$(tail -1 "$RUNNER_TEMP/$tfm.log")"; fi
+            done
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: real-file-differences
+          path: artifacts/real-files/*.tsv
+          if-no-files-found: ignore

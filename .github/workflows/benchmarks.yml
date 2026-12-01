@@ -1,0 +1,124 @@
+name: benchmarks
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Which benchmark to run
+        type: choice
+        options: [micro, startup, tika]
+        default: tika
+      before:
+        description: For suite=tika, an older commit to measure in the same rounds (optional)
+        type: string
+        default: ''
+      standard_regex:
+        description: For suite=tika, opt the candidate into the .NET Regex prefilter
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  micro:
+    if: inputs.suite == 'micro'
+    strategy:
+      fail-fast: false
+      matrix:
+        tfm: [net8.0, net10.0]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Benchmark
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p artifacts
+          bench/run.sh '${{ matrix.tfm }}' 2>&1 | tee artifacts/bench.log
+      - name: Report
+        if: always()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for report in artifacts/bench/*/results/*-report-github.md; do
+            echo "### $report" >> "$GITHUB_STEP_SUMMARY"
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: micro-${{ matrix.tfm }}
+          path: |
+            artifacts/bench.log
+            artifacts/bench/*/results/
+
+  startup:
+    if: inputs.suite == 'startup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Cold start
+        shell: bash
+        run: |
+          set -o pipefail
+          bench/startup/run.sh artifacts/startup 2>&1 | tee artifacts-startup.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: startup
+          path: |
+            artifacts-startup.log
+            artifacts/startup/
+
+  tika:
+    if: inputs.suite == 'tika'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Install native build tools
+        run: sudo apt-get update && sudo apt-get install -y autoconf automake libtool
+      - name: Paired run against native FILE5_48
+        shell: bash
+        env:
+          TIKA_BASE: ${{ inputs.before }}
+          TIKA_STANDARD_REGEX: ${{ inputs.standard_regex && '1' || '0' }}
+        run: |
+          set -o pipefail
+          bench/tika/benchmark.sh "$RUNNER_TEMP/tika-work" artifacts/tika 2>&1 | tee tika.log
+      - name: Report
+        if: always()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for summary in artifacts/tika/*/summary.tsv; do
+            echo "### $summary" >> "$GITHUB_STEP_SUMMARY"
+            cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tika
+          path: |
+            tika.log
+            artifacts/tika/

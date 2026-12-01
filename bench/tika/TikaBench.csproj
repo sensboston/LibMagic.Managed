@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="regex/**/*.cs" />
+    <ProjectReference Include="../../src/LibMagic.Managed/LibMagic.Managed.csproj" />
+  </ItemGroup>
+</Project>

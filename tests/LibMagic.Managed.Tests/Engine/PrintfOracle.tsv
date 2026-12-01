@@ -1,0 +1,503 @@
+%d	i32	0	0
+%d	i32	1	1
+%d	i32	42	42
+%s	str	hello world	hello world
+%s	str		
+%s	str	he\\nllo	he\nllo
+%.6s	str	hello world	hello 
+%.6s	str		
+%.6s	str	he\\nllo	he\nllo
+%c	i8	0	
+%c	i8	1	\x01
+%c	i8	42	*
+%u	u32	0	0
+%u	u32	1	1
+%u	u32	42	42
+%.64s	str	hello world	hello world
+%.64s	str		
+%.64s	str	he\\nllo	he\nllo
+%.256s	str	hello world	hello world
+%.256s	str		
+%.256s	str	he\\nllo	he\nllo
+%.254s	str	hello world	hello world
+%.254s	str		
+%.254s	str	he\\nllo	he\nllo
+%#x	u32	0	0
+%#x	u32	1	0x1
+%#x	u32	42	0x2a
+%.24s	str	hello world	hello world
+%.24s	str		
+%.24s	str	he\\nllo	he\nllo
+%#llx	u64	0	0
+%#llx	u64	1	0x1
+%#llx	u64	42	0x2a
+%-.32s	str	hello world	hello world
+%-.32s	str		
+%-.32s	str	he\\nllo	he\nllo
+%-.64s	str	hello world	hello world
+%-.64s	str		
+%-.64s	str	he\\nllo	he\nllo
+%.4s	str	hello world	hell
+%.4s	str		
+%.4s	str	he\\nllo	he\nl
+%x	u32	0	0
+%x	u32	1	1
+%x	u32	42	2a
+%.2f	f64	0	0.00
+%.2f	f64	1	1.00
+%.2f	f64	1.5	1.50
+%.32s	str	hello world	hello world
+%.32s	str		
+%.32s	str	he\\nllo	he\nllo
+%03u	u32	0	000
+%03u	u32	1	001
+%03u	u32	42	042
+%-4.4s	str	hello world	hell
+%-4.4s	str		    
+%-4.4s	str	he\\nllo	he\nl
+%6.6s	str	hello world	hello 
+%6.6s	str		      
+%6.6s	str	he\\nllo	he\nllo
+%#c	i8	0	
+%#c	i8	1	\x01
+%#c	i8	42	*
+%#8.8x	u32	0	00000000
+%#8.8x	u32	1	0x00000001
+%#8.8x	u32	42	0x0000002a
+%-.4s	str	hello world	hell
+%-.4s	str		
+%-.4s	str	he\\nllo	he\nl
+%lld	i64	0	0
+%lld	i64	1	1
+%lld	i64	42	42
+%llu	u64	0	0
+%llu	u64	1	1
+%llu	u64	42	42
+%-.60s	str	hello world	hello world
+%-.60s	str		
+%-.60s	str	he\\nllo	he\nllo
+%-.7s	str	hello world	hello w
+%-.7s	str		
+%-.7s	str	he\\nllo	he\nllo
+%-.12s	str	hello world	hello world
+%-.12s	str		
+%-.12s	str	he\\nllo	he\nllo
+%2.2x	u32	0	00
+%2.2x	u32	1	01
+%2.2x	u32	42	2a
+%-.11s	str	hello world	hello world
+%-.11s	str		
+%-.11s	str	he\\nllo	he\nllo
+%-.40s	str	hello world	hello world
+%-.40s	str		
+%-.40s	str	he\\nllo	he\nllo
+%-.155s	str	hello world	hello world
+%-.155s	str		
+%-.155s	str	he\\nllo	he\nllo
+%o	u32	0	0
+%o	u32	1	1
+%o	u32	42	52
+%#4.4x	u32	0	0000
+%#4.4x	u32	1	0x0001
+%#4.4x	u32	42	0x002a
+%.15s	str	hello world	hello world
+%.15s	str		
+%.15s	str	he\\nllo	he\nllo
+%.2s	str	hello world	he
+%.2s	str		
+%.2s	str	he\\nllo	he
+%-.8s	str	hello world	hello wo
+%-.8s	str		
+%-.8s	str	he\\nllo	he\nllo
+%-.3s	str	hello world	hel
+%-.3s	str		
+%-.3s	str	he\\nllo	he\n
+%-.1s	str	hello world	h
+%-.1s	str		
+%-.1s	str	he\\nllo	h
+%-0.13s	str	hello world	hello world
+%-0.13s	str		
+%-0.13s	str	he\\nllo	he\nllo
+%#16.16llx	u64	0	0000000000000000
+%#16.16llx	u64	1	0x0000000000000001
+%#16.16llx	u64	42	0x000000000000002a
+%-.13s	str	hello world	hello world
+%-.13s	str		
+%-.13s	str	he\\nllo	he\nllo
+%i	i32	0	0
+%i	i32	1	1
+%i	i32	42	42
+%.11s	str	hello world	hello world
+%.11s	str		
+%.11s	str	he\\nllo	he\nllo
+%08x	u32	0	00000000
+%08x	u32	1	00000001
+%08x	u32	42	0000002a
+%.8s	str	hello world	hello wo
+%.8s	str		
+%.8s	str	he\\nllo	he\nllo
+%3.3s	str	hello world	hel
+%3.3s	str		   
+%3.3s	str	he\\nllo	he\n
+%0.10s	str	hello world	hello worl
+%0.10s	str		
+%0.10s	str	he\\nllo	he\nllo
+%0.13s	str	hello world	hello world
+%0.13s	str		
+%0.13s	str	he\\nllo	he\nllo
+%.12s	str	hello world	hello world
+%.12s	str		
+%.12s	str	he\\nllo	he\nllo
+%.8x	u32	0	00000000
+%.8x	u32	1	00000001
+%.8x	u32	42	0000002a
+%.4x	u32	0	0000
+%.4x	u32	1	0001
+%.4x	u32	42	002a
+%.1s	str	hello world	h
+%.1s	str		
+%.1s	str	he\\nllo	h
+%-.254s	str	hello world	hello world
+%-.254s	str		
+%-.254s	str	he\\nllo	he\nllo
+%02d	i32	0	00
+%02d	i32	1	01
+%02d	i32	42	42
+%.2x	u32	0	00
+%.2x	u32	1	01
+%.2x	u32	42	2a
+%.128s	str	hello world	hello world
+%.128s	str		
+%.128s	str	he\\nllo	he\nllo
+%X	u32	0	0
+%X	u32	1	1
+%X	u32	42	2A
+%02X	u32	0	00
+%02X	u32	1	01
+%02X	u32	42	2A
+%.2d	i32	0	00
+%.2d	i32	1	01
+%.2d	i32	42	42
+%.4d	i32	0	0000
+%.4d	i32	1	0001
+%.4d	i32	42	0042
+%0.4s	str	hello world	hell
+%0.4s	str		
+%0.4s	str	he\\nllo	he\nl
+%0.16s	str	hello world	hello world
+%0.16s	str		
+%0.16s	str	he\\nllo	he\nllo
+%#2.2x	u32	0	00
+%#2.2x	u32	1	0x01
+%#2.2x	u32	42	0x2a
+%4.4x	u32	0	0000
+%4.4x	u32	1	0001
+%4.4x	u32	42	002a
+%16.16llx	u64	0	0000000000000000
+%16.16llx	u64	1	0000000000000001
+%16.16llx	u64	42	000000000000002a
+%-.2s	str	hello world	he
+%-.2s	str		
+%-.2s	str	he\\nllo	he
+%-.66s	str	hello world	hello world
+%-.66s	str		
+%-.66s	str	he\\nllo	he\nllo
+%-.80s	str	hello world	hello world
+%-.80s	str		
+%-.80s	str	he\\nllo	he\nllo
+%04x	u32	0	0000
+%04x	u32	1	0001
+%04x	u32	42	002a
+%03x	u32	0	000
+%03x	u32	1	001
+%03x	u32	42	02a
+%.3s	str	hello world	hel
+%.3s	str		
+%.3s	str	he\\nllo	he\n
+%02u	u32	0	00
+%02u	u32	1	01
+%02u	u32	42	42
+%.16s	str	hello world	hello world
+%.16s	str		
+%.16s	str	he\\nllo	he\nllo
+%.14s	str	hello world	hello world
+%.14s	str		
+%.14s	str	he\\nllo	he\nllo
+%.10s	str	hello world	hello worl
+%.10s	str		
+%.10s	str	he\\nllo	he\nllo
+%.20s	str	hello world	hello world
+%.20s	str		
+%.20s	str	he\\nllo	he\nllo
+%04X	u32	0	0000
+%04X	u32	1	0001
+%04X	u32	42	002A
+%#08x	u32	0	00000000
+%#08x	u32	1	0x000001
+%#08x	u32	42	0x00002a
+%.40s	str	hello world	hello world
+%.40s	str		
+%.40s	str	he\\nllo	he\nllo
+%04u	u32	0	0000
+%04u	u32	1	0001
+%04u	u32	42	0042
+%08X	u32	0	00000000
+%08X	u32	1	00000001
+%08X	u32	42	0000002A
+%.50s	str	hello world	hello world
+%.50s	str		
+%.50s	str	he\\nllo	he\nllo
+%.48s	str	hello world	hello world
+%.48s	str		
+%.48s	str	he\\nllo	he\nllo
+%-5.5s	str	hello world	hello
+%-5.5s	str		     
+%-5.5s	str	he\\nllo	he\nll
+%#-.4x	u32	0	0000
+%#-.4x	u32	1	0x0001
+%#-.4x	u32	42	0x002a
+%-3s	str	hello world	hello world
+%-3s	str		   
+%-3s	str	he\\nllo	he\nllo
+%-s	str	hello world	hello world
+%-s	str		
+%-s	str	he\\nllo	he\nllo
+%-.5s	str	hello world	hello
+%-.5s	str		
+%-.5s	str	he\\nllo	he\nll
+%-.6s	str	hello world	hello 
+%-.6s	str		
+%-.6s	str	he\\nllo	he\nllo
+%#-.8x	u32	0	00000000
+%#-.8x	u32	1	0x00000001
+%#-.8x	u32	42	0x0000002a
+%11.11s	str	hello world	hello world
+%11.11s	str		           
+%11.11s	str	he\\nllo	     he\nllo
+%llx	u64	0	0
+%llx	u64	1	1
+%llx	u64	42	2a
+%-2.2s	str	hello world	he
+%-2.2s	str		  
+%-2.2s	str	he\\nllo	he
+%0llx	u64	0	0
+%0llx	u64	1	1
+%0llx	u64	42	2a
+%#08X	u32	0	00000000
+%#08X	u32	1	0X000001
+%#08X	u32	42	0X00002A
+%0.12s	str	hello world	hello world
+%0.12s	str		
+%0.12s	str	he\\nllo	he\nllo
+%-12.12s	str	hello world	hello world 
+%-12.12s	str		            
+%-12.12s	str	he\\nllo	he\nllo      
+%2.2s	str	hello world	he
+%2.2s	str		  
+%2.2s	str	he\\nllo	he
+%4.4s	str	hello world	hell
+%4.4s	str		    
+%4.4s	str	he\\nllo	he\nl
+%-11.96s	str	hello world	hello world
+%-11.96s	str		           
+%-11.96s	str	he\\nllo	he\nllo     
+%0.3s	str	hello world	hel
+%0.3s	str		
+%0.3s	str	he\\nllo	he\n
+%-0.4s	str	hello world	hell
+%-0.4s	str		
+%-0.4s	str	he\\nllo	he\nl
+%-0.3s	str	hello world	hel
+%-0.3s	str		
+%-0.3s	str	he\\nllo	he\n
+%-.512s	str	hello world	hello world
+%-.512s	str		
+%-.512s	str	he\\nllo	he\nllo
+%%	u32	0	%
+%%	u32	1	%
+%%	u32	42	%
+%g	f64	0	0
+%g	f64	1	1
+%g	f64	1.5	1.5
+%.2u	u32	0	00
+%.2u	u32	1	01
+%.2u	u32	42	42
+%-.14s	str	hello world	hello world
+%-.14s	str		
+%-.14s	str	he\\nllo	he\nllo
+%0.80s	str	hello world	hello world
+%0.80s	str		
+%0.80s	str	he\\nllo	he\nllo
+%-0.9s	str	hello world	hello wor
+%-0.9s	str		
+%-0.9s	str	he\\nllo	he\nllo
+%8.8x	u32	0	00000000
+%8.8x	u32	1	00000001
+%8.8x	u32	42	0000002a
+%2.2X	u32	0	00
+%2.2X	u32	1	01
+%2.2X	u32	42	2A
+%-.112s	str	hello world	hello world
+%-.112s	str		
+%-.112s	str	he\\nllo	he\nllo
+%0.6s	str	hello world	hello 
+%0.6s	str		
+%0.6s	str	he\\nllo	he\nllo
+%-.10s	str	hello world	hello worl
+%-.10s	str		
+%-.10s	str	he\\nllo	he\nllo
+%#X	u32	0	0
+%#X	u32	1	0X1
+%#X	u32	42	0X2A
+%8x	u32	0	       0
+%8x	u32	1	       1
+%8x	u32	42	      2a
+%-.48s	str	hello world	hello world
+%-.48s	str		
+%-.48s	str	he\\nllo	he\nllo
+%#02x	u32	0	00
+%#02x	u32	1	0x1
+%#02x	u32	42	0x2a
+%.31s	str	hello world	hello world
+%.31s	str		
+%.31s	str	he\\nllo	he\nllo
+%.7s	str	hello world	hello w
+%.7s	str		
+%.7s	str	he\\nllo	he\nllo
+%04d	i32	0	0000
+%04d	i32	1	0001
+%04d	i32	42	0042
+%#04x	u32	0	0000
+%#04x	u32	1	0x01
+%#04x	u32	42	0x2a
+%-0.2s	str	hello world	he
+%-0.2s	str		
+%-0.2s	str	he\\nllo	he
+%-.24s	str	hello world	hello world
+%-.24s	str		
+%-.24s	str	he\\nllo	he\nllo
+%f	f64	0	0.000000
+%f	f64	1	1.000000
+%f	f64	1.5	1.500000
+%15.15s	str	hello world	    hello world
+%15.15s	str		               
+%15.15s	str	he\\nllo	         he\nllo
+%0x	u32	0	0
+%0x	u32	1	1
+%0x	u32	42	2a
+%-.15s	str	hello world	hello world
+%-.15s	str		
+%-.15s	str	he\\nllo	he\nllo
+%.63s	str	hello world	hello world
+%.63s	str		
+%.63s	str	he\\nllo	he\nllo
+%-1.1s	str	hello world	h
+%-1.1s	str		 
+%-1.1s	str	he\\nllo	h
+%#2x	u32	0	 0
+%#2x	u32	1	0x1
+%#2x	u32	42	0x2a
+%#4x	u32	0	   0
+%#4x	u32	1	 0x1
+%#4x	u32	42	0x2a
+%-8.8s	str	hello world	hello wo
+%-8.8s	str		        
+%-8.8s	str	he\\nllo	he\nllo  
+%.25s	str	hello world	hello world
+%.25s	str		
+%.25s	str	he\\nllo	he\nllo
+%-.56s	str	hello world	hello world
+%-.56s	str		
+%-.56s	str	he\\nllo	he\nllo
+%F	f64	0	0.000000
+%F	f64	1	1.000000
+%F	f64	1.5	1.500000
+%#016llx	u64	0	0000000000000000
+%#016llx	u64	1	0x00000000000001
+%#016llx	u64	42	0x0000000000002a
+%#d	i32	0	0
+%#d	i32	1	1
+%#d	i32	42	42
+%-12345X	u32	0	0                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+%-12345X	u32	1	1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+%-12345X	u32	42	2A                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+%-.54s	str	hello world	hello world
+%-.54s	str		
+%-.54s	str	he\\nllo	he\nllo
+%02x	u32	0	00
+%02x	u32	1	01
+%02x	u32	42	2a
+%1.1s	str	hello world	h
+%1.1s	str		 
+%1.1s	str	he\\nllo	h
+%-3.3s	str	hello world	hel
+%-3.3s	str		   
+%-3.3s	str	he\\nllo	he\n
+%.9s	str	hello world	hello wor
+%.9s	str		
+%.9s	str	he\\nllo	he\nllo
+%-.20s	str	hello world	hello world
+%-.20s	str		
+%-.20s	str	he\\nllo	he\nllo
+%-.9s	str	hello world	hello wor
+%-.9s	str		
+%-.9s	str	he\\nllo	he\nllo
+%-10.10s	str	hello world	hello worl
+%-10.10s	str		          
+%-10.10s	str	he\\nllo	he\nllo    
+%.36s	str	hello world	hello world
+%.36s	str		
+%.36s	str	he\\nllo	he\nllo
+%-3.8s	str	hello world	hello wo
+%-3.8s	str		   
+%-3.8s	str	he\\nllo	he\nllo
+%-.38s	str	hello world	hello world
+%-.38s	str		
+%-.38s	str	he\\nllo	he\nllo
+%-.42s	str	hello world	hello world
+%-.42s	str		
+%-.42s	str	he\\nllo	he\nllo
+%.5s	str	hello world	hello
+%.5s	str		
+%.5s	str	he\\nllo	he\nll
+%-.19s	str	hello world	hello world
+%-.19s	str		
+%-.19s	str	he\\nllo	he\nllo
+%.23s	str	hello world	hello world
+%.23s	str		
+%.23s	str	he\\nllo	he\nllo
+%-.33s	str	hello world	hello world
+%-.33s	str		
+%-.33s	str	he\\nllo	he\nllo
+%#x	u32	255	0xff
+%#o	u32	0	0
+%#o	u32	1	01
+%#o	u32	8	010
+%#.0x	u32	0	
+%#.4x	u32	0	0000
+%#.4o	u32	1	0001
+%.0d	i32	0	
+%.0d	i32	42	42
+%+d	i32	42	+42
+%+d	i32	-42	-42
+% d	i32	42	 42
+% d	i32	-42	-42
+%05d	i32	6	00006
+%05.3d	i32	6	  006
+%#05x	u32	255	0x0ff
+%#05x	u32	0	00000
+%-12345X	u32	255	FF                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+%#c	i32	65	A
+%Lo	u64	255	377
+%#016llx	u64	255	0x000000000000ff
+%-.4s	str	hi	hi
+%0.3s	str	ok	ok
+%.0s	str	abc	
+%10.3s	str	hello	       hel
+%5c	i32	65	    A
+%-5c	i32	65	A    
+%c	i32	0	
+%c	i32	256	
+%c	i32	-1	\xff
+%s	str	<NULL>	(null)
+%%	str		%

@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Embedded compiled upstream magic database for LibMagic.Managed.</Description>
+    <IsPackable>true</IsPackable>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackBrowserDatabase</TargetsForTfmSpecificContentInPackage>
+    <_LmdbOption Condition="'$(LmdbBrowserAsset)' == 'true' or '$(RuntimeIdentifier)' == 'browser-wasm'">--stored</_LmdbOption>
+    <_Magdir>$(MSBuildProjectDirectory)/../../third_party/file/magic/Magdir</_Magdir>
+  </PropertyGroup>
+  <!-- Reuse the normal restore graph. Only the RID asset's build outputs differ. -->
+  <PropertyGroup Condition="'$(LmdbBrowserAsset)' == 'true'">
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <IntermediateOutputPath>obj/$(Configuration)/$(TargetFramework)/browser-asset/</IntermediateOutputPath>
+    <OutputPath>bin/$(Configuration)/$(TargetFramework)/browser-asset/</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../tools/MagicCompiler/MagicCompiler.csproj" ReferenceOutputAssembly="false"
+                      PrivateAssets="all" Private="false" OutputItemType="_MagicCompiler"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishAot;PublishTrimmed;PublishSingleFile;LmdbBrowserAsset" />
+    <_MagicSource Include="$(_Magdir)/*" />
+  </ItemGroup>
+
+  <!-- IntermediateOutputPath here includes configuration and TFM. Register the resource
+       even when generation is skipped by MSBuild's incremental check. -->
+  <Target Name="TrackMagdirSources">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <!-- A removed or renamed input must invalidate the database too. -->
+    <WriteLinesToFile File="$(IntermediateOutputPath)Magdir.inputs" Lines="@(_MagicSource->'%(Filename)%(Extension)')"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <FileWrites Include="$(IntermediateOutputPath)Magdir.inputs" />
+    </ItemGroup>
+  </Target>
+  <Target Name="CompileMagdir" DependsOnTargets="ResolveProjectReferences;TrackMagdirSources"
+          Inputs="@(_MagicCompiler);@(_MagicSource);$(IntermediateOutputPath)Magdir.inputs;$(MSBuildProjectFullPath)"
+          Outputs="$(IntermediateOutputPath)Magdir.lmdb">
+    <Exec Command="dotnet &quot;@(_MagicCompiler)&quot; &quot;$(_Magdir)&quot; &quot;$(IntermediateOutputPath)Magdir.lmdb&quot; $(_LmdbOption)" />
+  </Target>
+  <Target Name="EmbedMagdir" BeforeTargets="AssignTargetPaths" DependsOnTargets="CompileMagdir"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <EmbeddedResource Include="$(IntermediateOutputPath)Magdir.lmdb" WithCulture="false" LogicalName="LibMagic.Managed.Database.Magdir.lmdb" />
+      <FileWrites Include="$(IntermediateOutputPath)Magdir.lmdb" />
+    </ItemGroup>
+  </Target>
+  <!-- Browser BCL has no BrotliDecoder. Select a resource-only managed assembly
+       by NuGet RID, rather than embedding both payloads in every deployment. -->
+  <Target Name="PackBrowserDatabase">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Build"
+             Properties="TargetFramework=$(TargetFramework);LmdbBrowserAsset=true"
+             RemoveProperties="NoBuild;RuntimeIdentifier;SelfContained;PublishTrimmed;PublishAot;PublishSingleFile">
+      <Output TaskParameter="TargetOutputs" ItemName="_BrowserDatabase" />
+    </MSBuild>
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="@(_BrowserDatabase)" PackagePath="runtimes/browser-wasm/lib/$(TargetFramework)/$(AssemblyName).dll" />
+    </ItemGroup>
+  </Target>
+</Project>

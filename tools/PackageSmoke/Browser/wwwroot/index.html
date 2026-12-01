@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8"><title>Managed package smoke test</title>
+<script type="importmap"></script>
+<output id="result">starting</output>
+<script type="module">
+try {
+  const { dotnet } = await import('./_framework/dotnet.js');
+  const runtime = await dotnet.create();
+  const code = await runtime.runMain(runtime.getConfig().mainAssemblyName, []);
+  document.querySelector('#result').textContent = `exit ${code}`;
+} catch (error) {
+  document.querySelector('#result').textContent = String(error);
+  console.error(error);
+}
+</script>
