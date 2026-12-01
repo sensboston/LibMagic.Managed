@@ -15,7 +15,7 @@
   <PropertyGroup Condition="'$(LibMagicIsLibrary)' == 'true'">
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionPrefix>1.0.0</VersionPrefix>
     <Authors>SeNS</Authors>
     <Copyright>Copyright (c) 2026 SeNS</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
